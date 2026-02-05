@@ -93,7 +93,6 @@ The Cube-Drone flew through a narrow culvert:
 </p>
 
 For the simulation results, we focus on the performance of our robot compared to other state-of-the-art controllers, the set point is set as [5, 5, 5], the Cube-Drone can track the desired trajectory even under motor failure, with only a small static error, demonstrating the stable capability of the robot:
-### Control performance benchmark
 
 ### Control performance benchmark
 
