@@ -92,6 +92,16 @@ The Cube-Drone flew through a narrow culvert:
   <img src="figures/imuculvertacc.png" alt="accculvert" width="400">
 </p>
 
+For the simulation results, we focus on the performance of our robot compared to other state-of-the-art controllers
+### Control performance benchmark
+
+| Methods | Settling time | ITAE | IAE | ISE | ITSE |
+|---|---:|---:|---:|---:|---:|
+| Cascaded PID (Lopez-Sanchez and Moreno-Valenzuela, 2023) | 4.9 | 883 | 52 | 53 | 929 |
+| SO-SMC (Zheng et al., 2014) | **3.8** | 163 | 18 | 52 | 77 |
+| MPCC (Romero et al., 2022) | 9.8 | 259 | 28 | 72 | 179 |
+| SM-NMPC (ours) | **3.8** | **44** | **15** | **51** | **62** |
+
 ### Multifunctional working mode test
 
 We further evaluated the Cube-Drone’s capabilities in climbing walls, approaching ceilings, and swimming with added buoyancy.
