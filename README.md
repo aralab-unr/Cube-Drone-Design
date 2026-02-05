@@ -135,6 +135,11 @@ To validate this capability, we conducted experiments in three different locatio
 -Indoor inspection  
 -Outdoor inspection  
 -Closed-loop inspection on the campus bridge  
+Since the UT sensor requires stable contact to acquire data, the Cube-Drone operates according to Algorithm 1.
+<p align="center">
+  <img src="figures/Algo1.png" alt="Algo1" width="800">
+</p>
+
 The data from the indoor inspection is as follows:
 <p align="center">
   <img src="figures/indoorinspectioncube.png" alt="indoorinspectioncube" width="800">
