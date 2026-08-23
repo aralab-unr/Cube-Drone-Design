@@ -21,7 +21,7 @@ bfs::SbusRx sbus_rx(&Serial5);
 ACADOvariables acadoVariables;
 ACADOworkspace acadoWorkspace;
 
-float m = 1.85, g = 9.81;
+float m = 6.5, g = 9.81;
 float ch0 = 1000, ch1 = 1001, ch2 = 180, ch3 = 988, ch4 = 1090;
 float pwm_value1 = 409, pwm_value2 = 409, pwm_value3 = 409, pwm_value4 = 409, pwm_value5 = 409, pwm_value6 = 409;
 
