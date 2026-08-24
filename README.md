@@ -70,7 +70,7 @@ w_{10}^2
 \end{bmatrix}
 ```
 
-However, this model is over-actuated, and the Cube-Drone supports multiple operating modes. To evaluate the effectiveness of the proposed flight controller, we simplified the control allocation by determining the rotational speeds of the two side propellers from the lateral force $F_y$ commanded by the receiver. In addition, the rotational speeds of the main propellers were constrained as $ w_1 = w_5, w_2 = w_6, w_3 = w_7, w_4 = w_8$. Under these constraints, the motor speeds of the Cube-Drone were selected as follows: 
+However, this model is over-actuated, and the Cube-Drone supports multiple operating modes. To evaluate the effectiveness of the proposed flight controller, we simplified the control allocation by determining the rotational speeds of the two side propellers from the lateral force $F_y$ commanded by the receiver. In addition, the rotational speeds of the main propellers were constrained as $w_1 = w_5, w_2 = w_6, w_3 = w_7, w_4 = w_8$. Under these constraints, the motor speeds of the Cube-Drone were selected as follows: 
 ```math
 \begin{aligned}
 \omega_{1} &= \omega_{5}
