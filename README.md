@@ -70,32 +70,33 @@ w_{10}^2
 \end{bmatrix}
 ```
 
-However, this model is over-actuated, and the Cube-Drone supports multiple operating modes. To evaluate the effectiveness of the proposed flight controller, we simplified the control allocation by determining the rotational speeds of the two side propellers from the lateral force (F_y) commanded by the receiver. In addition, the rotational speeds of the main propellers were constrained as
-
+However, this model is over-actuated, and the Cube-Drone supports multiple operating modes. To evaluate the effectiveness of the proposed flight controller, we simplified the control allocation by determining the rotational speeds of the two side propellers from the lateral force $F_y$ commanded by the receiver. In addition, the rotational speeds of the main propellers were constrained as $ \omega_1 = \omega_5, \omega_2 = \omega_6, \omega_3 = \omega_7, \omega_4 = \omega_8$. Under these constraints, the motor speeds of the Cube-Drone were selected as follows: 
 ```math
-\omega_1 = \omega_5,\qquad
-\omega_2 = \omega_6,\qquad
-\omega_3 = \omega_7,\qquad
-\omega_4 = \omega_8.
-```
-
-Under these constraints, the motor speeds of the Cube-Drone were selected as follows:
-
-```math
-\boldsymbol{\omega}
-=
-\begin{bmatrix}
-\omega_1 &
-\omega_2 &
-\omega_3 &
-\omega_4 &
-\omega_1 &
-\omega_2 &
-\omega_3 &
-\omega_4 &
-\omega_9 &
-\omega_{10}
-\end{bmatrix}^{T}.
+\begin{aligned}
+F_y
+&= k_t \omega_9^2 + k_t \omega_{10}^2, \\[4pt]
+U_1
+&= k_t \sum_{i=1}^{8} \omega_i^2, \\[4pt]
+U_2
+&= k_t l_y
+\left(
+-\omega_1^2 + \omega_2^2 - \omega_3^2 + \omega_4^2
+-\omega_5^2 + \omega_6^2 - \omega_7^2 + \omega_8^2
+\right), \\[4pt]
+U_3
+&= k_t l_x
+\left(
+-\omega_1^2 - \omega_2^2 + \omega_3^2 + \omega_4^2
+-\omega_5^2 - \omega_6^2 + \omega_7^2 + \omega_8^2
+\right), \\[4pt]
+U_4
+&= k_d
+\left(
+\omega_1^2 - \omega_2^2 - \omega_3^2 + \omega_4^2
++\omega_5^2 - \omega_6^2 - \omega_7^2 + \omega_8^2
+\right) \\
+&\quad - l_x k_t \left(\omega_9^2 - \omega_{10}^2\right).
+\end{aligned}
 ```
 
 # Simulation
