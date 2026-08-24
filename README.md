@@ -273,7 +273,7 @@ u_{4r}
 \end{aligned}
 ```
 
-The choice of the control law is based on the definition of the sliding surface adopted from [23]. This control law ensures system stability according to the Lyapunov stability condition. The AHSMC then provides the warm-start initial guess for the NMPC. Using this initial guess, the NMPC solves the optimal control problem (OCP) at each time step based on the current system state and generates the corresponding optimal control input.
+The choice of the control law is based on the definition of the sliding surface adopted from [23]([https://example.com](https://arxiv.org/abs/2504.02851)). This control law ensures system stability according to the Lyapunov stability condition. The AHSMC then provides the warm-start initial guess for the NMPC. Using this initial guess, the NMPC solves the optimal control problem (OCP) at each time step based on the current system state and generates the corresponding optimal control input.
 For the flight controller we consider the NMPC in that form
 # Simulation
 
