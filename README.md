@@ -73,29 +73,52 @@ w_{10}^2
 However, this model is over-actuated, and the Cube-Drone supports multiple operating modes. To evaluate the effectiveness of the proposed flight controller, we simplified the control allocation by determining the rotational speeds of the two side propellers from the lateral force $F_y$ commanded by the receiver. In addition, the rotational speeds of the main propellers were constrained as $ \omega_1 = \omega_5, \omega_2 = \omega_6, \omega_3 = \omega_7, \omega_4 = \omega_8$. Under these constraints, the motor speeds of the Cube-Drone were selected as follows: 
 ```math
 \begin{aligned}
-F_y
-&= k_t \omega_9^2 + k_t \omega_{10}^2, \\[4pt]
-U_1
-&= k_t \sum_{i=1}^{8} \omega_i^2, \\[4pt]
-U_2
-&= k_t l_y
-\left(
--\omega_1^2 + \omega_2^2 - \omega_3^2 + \omega_4^2
--\omega_5^2 + \omega_6^2 - \omega_7^2 + \omega_8^2
-\right), \\[4pt]
-U_3
-&= k_t l_x
-\left(
--\omega_1^2 - \omega_2^2 + \omega_3^2 + \omega_4^2
--\omega_5^2 - \omega_6^2 + \omega_7^2 + \omega_8^2
-\right), \\[4pt]
-U_4
-&= k_d
-\left(
-\omega_1^2 - \omega_2^2 - \omega_3^2 + \omega_4^2
-+\omega_5^2 - \omega_6^2 - \omega_7^2 + \omega_8^2
-\right) \\
-&\quad - l_x k_t \left(\omega_9^2 - \omega_{10}^2\right).
+\omega_{1} &= \omega_{5}
+= -\sqrt{
+\frac{
+U_1 k_d l_x l_y
+- U_2 k_d l_x
+- U_3 k_d l_y
+- U_4 k_t l_x l_y
+}{
+8 k_d k_t l_x l_y
+}
+}, \\[6pt]
+\omega_{2} &= \omega_{6}
+= \sqrt{
+\frac{
+U_1 k_d l_x l_y
++ U_2 k_d l_x
+- U_3 k_d l_y
++ U_4 k_t l_x l_y
+}{
+8 k_d k_t l_x l_y
+}
+}, \\[6pt]
+\omega_{3} &= \omega_{7}
+= \sqrt{
+\frac{
+U_1 k_d l_x l_y
+- U_2 k_d l_x
++ U_3 k_d l_y
++ U_4 k_t l_x l_y
+}{
+8 k_d k_t l_x l_y
+}
+}, \\[6pt]
+\omega_{4} &= \omega_{8}
+= -\sqrt{
+\frac{
+U_1 k_d l_x l_y
++ U_2 k_d l_x
++ U_3 k_d l_y
+- U_4 k_t l_x l_y
+}{
+8 k_d k_t l_x l_y
+}
+}, \\[6pt]
+\omega_{9} &= \omega_{10}
+= \sqrt{\frac{F_y}{2k_t}}.
 \end{aligned}
 ```
 
