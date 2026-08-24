@@ -8,10 +8,15 @@ We consider the Cube-Drone model as follows:
 The full dynamic model of the Cube-Drone is as follows:
 
 $m\ddot{x}  =  (-s_{\psi} c_{\phi}+c_{\psi} s_{\theta} s_{\phi}) F_y +(s_{\psi} s_{\phi}+c_{\psi} s_{\theta} c_{\phi}) U_1 - K_{dx} \dot{x} \\
+
 m\ddot{y}  = (c_{\psi} c_{\phi}+s_{\psi} s_{\theta} s_{\phi}) F_y +   (s_{\psi} s_{\theta} c_{\phi}-c_{\psi} s_{\phi}) U_1 - K_{dy} \dot{y}  \\
+
 m\ddot{z}  =  c_{\theta} s_{\phi} F_y +  c_{\theta} c_{\phi} U_1 - K_{dz} \dot{z} -mg  \\
+
 I_{xx} \ddot{\phi}  = \dot{\theta}\dot{\psi} (I_{yy}-I_{zz}) + U_2   \\
+
 I_{yy} \ddot{\theta}  =\dot{\psi}\dot{\phi}(I_{zz}-I_{xx}) + U_3  \\
+
 I_{zz} \ddot{\psi}  = \dot{\phi}\dot{\theta}(I_{xx}-I_{yy}) + U_4 $
 where the control inputs are $F_y, U_1, U_2, U_3, U_4$, $m$ is the mass of the Cube-Drone; $K_{dx}, K_{dy}, K_{dz}$ are the drag coefficients; $x, y, z$ denote the position of the robot; $\phi, \theta, \psi$ denote the roll, pitch, and yaw angles of the Cube-Drone, respectively; $I_{xx}, I_{yy}, I_{zz}$ are the rotational inertias; and $c$ and $s$ are the shorthand notations for cosine and sine, respectively
 
