@@ -122,7 +122,7 @@ U_1 k_d l_x l_y
 \end{aligned}
 ```
 
-
+For the flight controller, we consider the NMPC as in that form: 
 ```math
 \begin{aligned}
 \min_{\mathbf{x}(\cdot),\,\mathbf{u}(\cdot)}
@@ -179,7 +179,7 @@ J\bigl(\mathbf{x}(\cdot),\mathbf{u}(\cdot)\bigr)
 \end{aligned}
 ```
 
-
+Here, $\mathbf{x}$ and $\mathbf{u}$ represent the differential state, which contains the altitude and angular, and the control input, respectively, as presented in \eqref{dynapsi}; the desired angle is obtained from the first-order position error; \( t \) denotes the current running time of the NMPC. \( \mathbf{x}_t \) represents the initial state, which is the current state of the robot, and \( T \) denotes the length of the prediction horizon. The upper and lower constraints for the control input and differential states are \( \underline{\mathbf{u}} \), \( \overline{\mathbf{u}} \), \( \underline{\mathbf{x}} \), and \( \overline{\mathbf{x}} \), respectively. The cost function objective is weighted with positive-definite matrices \( P \), \( Q \), and \( R \). Additionally, the variables \( \mathbf{x}^{\mathrm{r}} \) and \( \mathbf{u}^{\mathrm{r}} \) denote the reference for the system, and the term \( \|\mathbf{x}(t+T) - \mathbf{x}^{\mathrm{r}}(t+T)\| \) represents the terminal cost for the NMPC. To facilitate the solving time of the NMPC, the control law \( \mathbf{u}^{\mathrm{r}} \) is warm-started using an initial guess provided by the Aggregated Hierarchical Sliding Mode Control (AHSMC) as in: 
 ```math
 \begin{aligned}
 u_{1r}
