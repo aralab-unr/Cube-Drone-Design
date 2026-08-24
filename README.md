@@ -22,36 +22,35 @@ where the control inputs are $F_y, U_1, U_2, U_3, U_4$, $m$ is the mass of the C
 
 The control allocation is defined as
 
-$$
-\mathbf{u} = \mathbf{B}\boldsymbol{\omega}^2,
-$$
-
-where
-
-$$
-\mathbf{u} =
+```math
 \begin{bmatrix}
-F_y & U_1 & U_2 & U_3 & U_4
-\end{bmatrix}^{T},
-\qquad
-\boldsymbol{\omega}^2 =
-\begin{bmatrix}
-w_1^2 & w_2^2 & \cdots & w_{10}^2
-\end{bmatrix}^{T},
-$$
-
-and the control allocation matrix is
-
-$$
-\mathbf{B} =
+F_y \\
+U_1 \\
+U_2 \\
+U_3 \\
+U_4
+\end{bmatrix}
+=
 \begin{bmatrix}
 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & k_t & k_t \\
 k_t & k_t & k_t & k_t & k_t & k_t & k_t & k_t & 0 & 0 \\
 -l_y k_t & l_y k_t & -l_y k_t & l_y k_t & -l_y k_t & l_y k_t & -l_y k_t & l_y k_t & 0 & 0 \\
 -l_x k_t & -l_x k_t & l_x k_t & l_x k_t & -l_x k_t & -l_x k_t & l_x k_t & l_x k_t & l_x k_d & -l_x k_d \\
 k_d & -k_d & -k_d & k_d & k_d & -k_d & -k_d & k_d & -l_x k_t & l_x k_t
-\end{bmatrix}.
-$$
+\end{bmatrix}
+\begin{bmatrix}
+w_1^2 \\
+w_2^2 \\
+w_3^2 \\
+w_4^2 \\
+w_5^2 \\
+w_6^2 \\
+w_7^2 \\
+w_8^2 \\
+w_9^2 \\
+w_{10}^2
+\end{bmatrix}
+```
 # Simulation
 
 ## Software Requirements & Setup
