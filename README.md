@@ -1,4 +1,9 @@
 # Cube-Drone: A Multi-sensor Hybrid Drone for Multi-Terrain Mobility, 3D Mapping, and Steel Structure Inspection
+# Overall design & Modelling
+We consider the Cube-Drone model as follows:
+The full dynamic model of the Cube-Drone is as follows:
+
+where the control inputs are Fy, U1, U2, U3, U4; m is the mass of the Cube-Drone; Kdx, Kdy, Kdz are the drag coefficients; x, y, z denote the position of the robot; $\phi,\theta,\psi$              denote the roll, pitch, and yaw angles of the Cube-Drone, respectively; Ixx, Iyy, Izz are the rotational inertias; and c() and s() are the shorthand notations for cosine and sine, respectively.
 # Simulation
 
 ## Software Requirements & Setup
