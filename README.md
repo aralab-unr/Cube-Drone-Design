@@ -125,89 +125,57 @@ U_1 k_d l_x l_y
 
 ```math
 \begin{aligned}
-u_{1r}
-&= u_{eqx} + u_{eqy} + u_{eqz} + u_{sw},
-\\[6pt]
-u_{eqx}
+\min_{\mathbf{x}(\cdot),\,\mathbf{u}(\cdot)}
+\quad
+J\bigl(\mathbf{x}(\cdot),\mathbf{u}(\cdot)\bigr)
 &=
-\frac{
-c_1(\dot{x}_r-\dot{x})+\ddot{x}_r-f_x
-}{
-b_x
-},
-\\[6pt]
-u_{eqy}
-&=
-\frac{
-c_2(\dot{y}_r-\dot{y})+\ddot{y}_r-f_y
-}{
-b_y
-},
-\\[6pt]
-u_{eqz}
-&=
-\frac{
-c_3(\dot{z}_r-\dot{z})+\ddot{z}_r-f_z
-}{
-b_z
-},
-\\[8pt]
-u_{sw}
-&=
--\frac{
-\lambda_1\lambda_2 b_x(u_{eqy}+u_{eqz})
-+\lambda_2 b_y(u_{eqx}+u_{eqz})
-}{
-\lambda_2\lambda_1 b_x+\lambda_2 b_y+b_z
-}
+\left\|
+\mathbf{x}(t+T)-\mathbf{x}^{\mathrm{r}}(t+T)
+\right\|_R^2
 \\
-&\quad
--\frac{
-b_z(u_{eqx}+u_{eqy})
--K_a S_3
--\eta \operatorname{sat}(S_3)
-}{
-\lambda_2\lambda_1 b_x+\lambda_2 b_y+b_z
-},
-\\[10pt]
-u_{2r}
-&=
-\frac{1}{b_\phi}
-\Big[
--K_y c_\phi \phi
--(c_\phi+K_y)\dot{\phi}
-+K_y c_\phi \phi_r
-+(c_\phi+K_y)\dot{\phi}_r
--f_\phi
--K_\phi\operatorname{sat}(s_\phi)
-+\ddot{\phi}_r
-\Big],
+&\quad+
+\int_t^{t+T}
+\left(
+\left\|
+\mathbf{x}(\tau)-\mathbf{x}^{\mathrm{r}}(\tau)
+\right\|_P^2
++
+\left\|
+\mathbf{u}(\tau)-\mathbf{u}^{\mathrm{r}}(\tau)
+\right\|_Q^2
+\right)
+\,d\tau,
 \\[8pt]
-u_{3r}
+\text{s.t.}\qquad
+\mathbf{x}(t)
 &=
-\frac{1}{b_\theta}
-\Big[
--K_x c_\theta \theta
--(c_\theta+K_x)\dot{\theta}
-+K_x c_\theta \theta_r
-+(c_\theta+K_x)\dot{\theta}_r
--f_\theta
--K_\theta\operatorname{sat}(s_\theta)
-+\ddot{\theta}_r
-\Big],
-\\[8pt]
-u_{4r}
+\mathbf{x}_t,
+\\[4pt]
+\dot{\mathbf{x}}(\tau)
 &=
-\frac{1}{b_\psi}
-\Big[
--K_z c_\psi \psi
--(c_\psi+K_z)\dot{\psi}
-+K_z c_\psi \psi_r
-+(c_\psi+K_z)\dot{\psi}_r
--f_\psi
--K_\psi\operatorname{sat}(s_\psi)
-+\ddot{\psi}_r
-\Big].
+\mathbf{f}
+\bigl(
+\mathbf{x}(\tau),
+\mathbf{u}(\tau)
+\bigr),
+\qquad
+\forall\,\tau\in[t,t+T],
+\\[4pt]
+\underline{\mathbf{u}}
+&\leq
+\mathbf{u}(\tau)
+\leq
+\overline{\mathbf{u}},
+\qquad
+\forall\,\tau\in[t,t+T],
+\\[4pt]
+\underline{\mathbf{x}}
+&\leq
+\mathbf{x}(\tau)
+\leq
+\overline{\mathbf{x}},
+\qquad
+\forall\,\tau\in[t,t+T].
 \end{aligned}
 ```
 For the flight controller we consider the NMPC in that form
