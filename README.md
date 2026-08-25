@@ -405,6 +405,15 @@ We also evaluated the Cube-Drone’s ability to transform from ground-running mo
   <img src="figures/positionstair.png" alt="positionstair" width="350">
 </p>
 
+### IMM-GICP pipeline and notations
+<p align="center">
+  <img src="figures/IMM-pipe-line.png" alt="failure" width="900">
+</p>
+
+<p align="center">
+  <img src="figures/Notations.png" alt="failure" width="900">
+</p>
+
 ### Data collection and mapping
 To use the SLAM algorithm, follow the command:
 ```shell
