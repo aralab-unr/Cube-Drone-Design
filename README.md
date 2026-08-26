@@ -405,7 +405,9 @@ We also evaluated the Cube-Drone’s ability to transform from ground-running mo
   <img src="figures/positionstair.png" alt="positionstair" width="350">
 </p>
 
-### IMM-GICP pipeline and notations
+
+### Data collection and mapping
+In the SLAM algorithm, the IMM-GICP pipeline and notations are provided as:
 <p align="center">
   <img src="figures/IMM-pipe-line.png" alt="failure" width="900">
 </p>
@@ -413,8 +415,6 @@ We also evaluated the Cube-Drone’s ability to transform from ground-running mo
 <p align="center">
   <img src="figures/Notations.png" alt="failure" width="900">
 </p>
-
-### Data collection and mapping
 To use the SLAM algorithm, follow the command:
 ```shell
 $ ros2 launch lio_imm liom.launch.py \pointcloud_topic:=<\cloud topic> \imu_topic:=<\imu topic> \img_topic:=<\img topic>
