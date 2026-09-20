@@ -452,3 +452,7 @@ The figure of bridge inspection:
 <p align="center">
   <img src="figures/bridgeinspectioncube.png" alt="bridgeinspectioncube" width="800">
 </p>
+
+# Contact
+- [Van Chung Nguyen](mailto:vanchungn@.unr.edu)
+- [Hung La](mailto:hla@unr.edu)
